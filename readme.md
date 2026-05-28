@@ -24,19 +24,8 @@ An interactive, comprehensive study guide for JSON Web Tokens (JWTs) — spannin
 - 📱 **Responsive** — works on desktop, tablet, and mobile
 
 ## Usage
+Download the zip 
+Open `jwt-complete-notes.html` in any modern browser. No build step, no dependencies, no server required
 
-Open `jwt-complete-notes.html` in any modern browser. No build step, no dependencies, no server required.
 
-```bash
-# Clone the repo, then just open the file
-git clone <repo-url>
-open jwt-complete-notes.html
-```
 
-## Tools Used
-
-Content was researched and compiled using AI subagents working in parallel, then assembled into a single self-contained HTML file. The interactive features are vanilla HTML/CSS/JS — no frameworks or libraries.
-
-## License
-
-MIT
