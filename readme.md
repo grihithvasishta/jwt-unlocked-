@@ -25,7 +25,13 @@ An interactive, comprehensive study guide for JSON Web Tokens (JWTs) — spannin
 
 ## Usage
 Download the zip 
-Open `jwt-complete-notes.html` in any modern browser. No build step, no dependencies, no server required
+Open `jwt-complete-notes.html` in any modern browser. No build step, no dependencies, no server required                                                          
+
+
+or     
 
 
 
+go to :https://jwt-unlocked.vercel.app/
+
+                       
