@@ -1,1 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JWT — Complete Interactive Study Notes</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f8f9fa;--surface:#fff;--text:#1a1a2e;--text2:#555;--border:#e2e8f0;--accent:#2563eb;--accent2:#1d4ed8;--code-bg:#f1f5f9;--code-text:#1e293b;--shadow:0 1px 3px rgba(0,0,0,.08);--radius:8px;--sidebar-w:280px;--warn-bg:#fef3c7;--warn-border:#f59e0b;--sec-bg:#fee2e2;--sec-border:#ef4444;--analogy-bg:#ecfdf5;--analogy-border:#10b981;--tip-bg:#eff6ff;--tip-border:#3b82f6;--diagram-bg:#f8fafc;--prereq-bg:#f5f3ff;--prereq-border:#8b5cf6}
+[data-theme=dark]{--bg:#0f172a;--surface:#1e293b;--text:#e2e8f0;--text2:#94a3b8;--border:#334155;--accent:#60a5fa;--accent2:#3b82f6;--code-bg:#1e293b;--code-text:#e2e8f0;--shadow:0 1px 3px rgba(0,0,0,.3);--warn-bg:#422006;--warn-border:#f59e0b;--sec-bg:#450a0a;--sec-border:#ef4444;--analogy-bg:#064e3b;--analogy-border:#10b981;--tip-bg:#1e3a5f;--tip-border:#3b82f6;--diagram-bg:#1e293b;--prereq-bg:#2e1065;--prereq-border:#8b5cf6}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-size:15px;display:flex}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
 
+/* SIDEBAR */
+.sidebar{position:fixed;top:0;left:0;width:var(--sidebar-w);height:100vh;background:var(--surface);border-right:1px solid var(--border);overflow-y:auto;z-index:100;padding:0;transition:transform .3s}
+.sidebar-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--surface);z-index:2}
+.sidebar-header h2{font-size:16px;font-weight:700;color:var(--accent)}
+.sidebar .toc{list-style:none;padding:8px 0}
+.sidebar .toc li a{display:block;padding:6px 20px;font-size:13px;color:var(--text);border-left:3px solid transparent;transition:.15s}
+.sidebar .toc li a:hover,.sidebar .toc li a.active{background:var(--code-bg);border-left-color:var(--accent);color:var(--accent);text-decoration:none}
+.sidebar .toc .toc-h2{font-weight:600;padding-top:10px}
+.sidebar .toc .toc-h3{padding-left:36px;font-size:12.5px;color:var(--text2)}
+
+/* MAIN */
+.main{flex:1;margin-left:var(--sidebar-w);max-width:900px;padding:40px 48px 80px}
+.main h1{font-size:32px;font-weight:800;margin-bottom:4px;background:linear-gradient(135deg,var(--accent),#8b5cf6);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.main .subtitle{color:var(--text2);margin-bottom:32px;font-size:14px}
+.main h2{font-size:22px;font-weight:700;margin:48px 0 16px;padding-bottom:8px;border-bottom:2px solid var(--accent)}
+.main h3{font-size:17px;font-weight:600;margin:28px 0 10px}
+.main h4{font-size:15px;font-weight:600;margin:20px 0 8px}
+.main p{margin-bottom:12px}
+.main ul,.main ol{margin-bottom:16px;padding-left:24px}
+.main li{margin-bottom:4px}
+.main hr{margin:36px 0;border:none;border-top:1px solid var(--border)}
+
+/* CODE */
+pre{background:var(--code-bg);color:var(--code-text);padding:16px 20px;border-radius:var(--radius);overflow-x:auto;font-size:13px;line-height:1.6;margin:16px 0;position:relative;border:1px solid var(--border)}
+code{font-family:'SF Mono','Fira Code','Cascadia Code',monospace;font-size:13px}
+p code,li code{background:var(--code-bg);padding:2px 6px;border-radius:4px;font-size:13px}
+pre .copy-btn{position:absolute;top:8px;right:8px;background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:4px 8px;font-size:11px;cursor:pointer;color:var(--text2);opacity:0;transition:.2s}
+pre:hover .copy-btn{opacity:1}
+pre .copy-btn:hover{background:var(--accent);color:#fff}
+
+/* TABLES */
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13px}
+th,td{padding:10px 14px;text-align:left;border:1px solid var(--border)}
+th{background:var(--code-bg);font-weight:600}
+tr:hover{background:var(--code-bg)}
+
+/* CALLOUTS */
+.analogy,.security-warning,.interactive-tip,.prerequisite-card,.diagram-box{position:relative;padding:16px 20px;margin:20px 0;border-radius:var(--radius);border-left:4px solid;font-size:14px}
+.analogy{background:var(--analogy-bg);border-color:var(--analogy-border)}
+.security-warning{background:var(--sec-bg);border-color:var(--sec-border)}
+.interactive-tip{background:var(--tip-bg);border-color:var(--tip-border)}
+.prerequisite-card{background:var(--prereq-bg);border-color:var(--prereq-border)}
+.diagram-box{background:var(--diagram-bg);border-color:var(--accent);font-family:'SF Mono','Fira Code',monospace;font-size:12px;white-space:pre;overflow-x:auto;line-height:1.5}
+.analogy strong,.security-warning strong,.interactive-tip strong,.prerequisite-card strong{display:block;margin-bottom:4px}
+
+/* JWT DECODER TOOL */
+.jwt-decoder{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:24px 0}
+.jwt-decoder textarea{width:100%;min-height:60px;padding:10px 14px;border:1px solid var(--border);border-radius:6px;background:var(--code-bg);color:var(--text);font-family:monospace;font-size:13px;resize:vertical}
+.jwt-decoder textarea:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.jwt-decoder .decode-btn{background:var(--accent);color:#fff;border:none;padding:8px 20px;border-radius:6px;cursor:pointer;font-size:14px;margin-top:8px}
+.jwt-decoder .decode-btn:hover{background:var(--accent2)}
+.jwt-decoder .result{margin-top:12px;display:none}
+.jwt-decoder .result .part{background:var(--code-bg);padding:10px 14px;border-radius:6px;margin-bottom:6px;font-family:monospace;font-size:12px;word-break:break-all}
+.jwt-decoder .result .part-label{font-weight:600;font-size:12px;color:var(--text2);margin-bottom:2px}
+.jwt-decoder .result .part-header{border-left:3px solid var(--accent)}
+.jwt-decoder .result .part-payload{border-left:3px solid var(--analogy-border)}
+.jwt-decoder .result .part-sig{border-left:3px solid var(--sec-border)}
+
+/* QUIZ */
+.quiz-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:16px 0}
+.quiz-card .q{font-weight:600;margin-bottom:8px}
+.quiz-card .opts label{display:block;padding:6px 12px;margin:4px 0;border-radius:6px;cursor:pointer;transition:.15s}
+.quiz-card .opts label:hover{background:var(--code-bg)}
+.quiz-card .opts input{margin-right:8px}
+.quiz-card .ans{display:none;margin-top:8px;padding:10px 14px;background:var(--analogy-bg);border-radius:6px;font-size:13px}
+.quiz-card .check-btn{background:var(--accent);color:#fff;border:none;padding:6px 16px;border-radius:6px;cursor:pointer;font-size:13px;margin-top:8px}
+.quiz-card .check-btn:hover{background:var(--accent2)}
+
+/* PROGRESS BAR */
+.progress-bar{position:fixed;top:0;left:0;height:3px;background:var(--accent);z-index:200;transition:width .3s}
+
+/* THEME TOGGLE */
+.theme-toggle{position:fixed;bottom:20px;right:20px;width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:20px;z-index:150;box-shadow:var(--shadow);transition:.2s}
+.theme-toggle:hover{transform:scale(1.1)}
+
+/* SIDEBAR TOGGLE (mobile) */
+.menu-btn{display:none;position:fixed;top:12px;left:12px;z-index:160;width:40px;height:40px;border-radius:8px;background:var(--surface);border:1px solid var(--border);cursor:pointer;font-size:20px;align-items:center;justify-content:center}
+.overlay{display:none}
+
+/* SEARCH */
+.search-box{width:100%;padding:8px 14px;border:1px solid var(--border);border-radius:6px;background:var(--code-bg);color:var(--text);font-size:13px;margin:8px 0 4px}
+.search-box:focus{outline:2px solid var(--accent)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .sidebar{transform:translateX(-100%)}
+  .sidebar.open{transform:translateX(0)}
+  .sidebar.open+.overlay{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:99}
+  .main{margin-left:0;padding:24px 20px}
+  .menu-btn{display:flex}
+}
+@media print{
+  .sidebar,.theme-toggle,.menu-btn,.progress-bar,.jwt-decoder,.quiz-card .check-btn,.copy-btn{display:none!important}
+  .main{margin-left:0;padding:20px}
+  pre{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+<button class="menu-btn" onclick="document.querySelector('.sidebar').classList.toggle('open')">&#9776;</button>
+<button class="theme-toggle" onclick="toggleTheme()" id="themeBtn" title="Toggle theme">&#9790;</button>
+<div class="overlay" onclick="document.querySelector('.sidebar').classList.remove('open')"></div>
+
+<!-- SIDEBAR -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <h2>&#128218; JWT Notes</h2>
+    <span style="font-size:12px;color:var(--text2)">v1.0</span>
+  </div>
+  <input class="search-box" id="searchInput" placeholder="Search notes..." oninput="searchNotes(this.value)">
+  <ul class="toc" id="toc"></ul>
+</nav>
+
+<!-- MAIN CONTENT -->
+<div class="main" id="mainContent">
+
+<h1>JSON Web Tokens</h1>
+<p class="subtitle">Complete Interactive Study Guide &mdash; 4 Sections &bull; 40+ Pages &bull; Real-World Analogies &bull; Interactive Tools</p>
+
+<div class="interactive-tip">
+  <strong>&#128161; How to use this guide</strong>
+  <p>Navigate using the sidebar. Use the <strong>JWT Decoder</strong> tool to experiment with real tokens. Click <strong>copy</strong> on code blocks. Test your knowledge with the <strong>quiz</strong> at the end. Toggle dark/light mode with the bottom-right button.</p>
+</div>
+
+<!-- ===== SECTION 1: PREREQUISITES ===== -->
+<div class="section" data-section="1">
+<h1 style="font-size:26px;margin-top:0">&#128218; Section 1: Prerequisites &amp; Fundamentals</h1>
+<p>Before diving into JWTs, build a solid foundation in core web security and cryptography concepts.</p>
+
+<h2>1. HTTP Basics</h2>
+<h3>What is HTTP?</h3>
+<p>The Hypertext Transfer Protocol (HTTP) is the foundation of data communication on the web. It is a request-response protocol: a client sends an HTTP request to a server, and the server returns an HTTP response. Each request contains a method (GET, POST, PUT, DELETE, etc.), headers (metadata like content type or cookies), and optionally a body.</p>
+
+<h3>Statelessness of HTTP</h3>
+<p>HTTP is inherently <strong>stateless</strong>. Each request is treated as an independent, isolated transaction. The server retains zero memory of previous requests. This is the fundamental problem that cookies, sessions, and ultimately JWTs were invented to solve.</p>
+
+<div class="prerequisite-card">
+  <strong>Why This Matters for JWTs</strong>
+  <p>JWTs encode identity and claims into a self-contained token that the client sends with every HTTP request. Because HTTP is stateless, each request must carry its own authentication context. A JWT serves as that portable context.</p>
+</div>
+
+<h3>HTTP Headers</h3>
+<p>Authentication information is carried in the <code>Authorization</code> header. For JWTs, the convention is <code>Authorization: Bearer &lt;token&gt;</code>.</p>
+
+<div class="analogy">
+  <strong>&#127915; Analogy &mdash; Wristband at a Festival</strong>
+  <p>HTTP is like a festival entrance. Each time you walk up to a vendor stall, the vendor doesn't remember you. You must show your wristband every single time. The wristband is your JWT. The vendor doesn't call headquarters &mdash; they just look at the wristband's color and logo (verify the signature).</p>
+</div>
+
+<hr>
+
+<h2>2. Authentication vs. Authorization</h2>
+<h3>Authentication (AuthN)</h3>
+<p>Answers the question: <em>&ldquo;Who are you?&rdquo;</em> The process of verifying identity via credentials.</p>
+
+<h3>Authorization (AuthZ)</h3>
+<p>Answers the question: <em>&ldquo;What are you allowed to do?&rdquo;</em> Determines permissions based on identity.</p>
+
+<div class="analogy">
+  <strong>&#9992;&#65039; Analogy &mdash; Airport Security vs. Boarding Pass</strong>
+  <p>Showing your passport at security is <em>authentication</em>. The boarding pass gate determines which plane you can board &mdash; that's <em>authorization</em>. A JWT often carries both: <code>sub</code> identifies the user, while <code>role</code>/<code>scope</code> defines permissions.</p>
+</div>
+
+<div class="interactive-tip">
+  <strong>&#128161; Memory Trick</strong>
+  <p><strong>AuthN</strong> = Name (identity). <strong>AuthZ</strong> = Zone (what you're allowed into). N comes before Z in the alphabet, just as authentication must come before authorization.</p>
+</div>
+
+<hr>
+
+<h2>3. Stateless vs. Stateful Architectures</h2>
+<h3>Stateful</h3>
+<p>Server stores session info in memory/database. Session ID sent via cookie. Server looks up session on each request. Pros: instant revocation. Cons: sticky sessions, shared storage needed.</p>
+
+<h3>Stateless</h3>
+<p>All info sent with each request in a token. Server validates token, extracts identity. Nothing stored server-side. Pros: extremely scalable. Cons: harder to revoke, token size adds bandwidth.</p>
+
+<div class="analogy">
+  <strong>&#127968; Analogy &mdash; Hotel Key Card vs. Safe Deposit</strong>
+  <p><strong>Stateful (Safe Deposit):</strong> You hand valuables to the front desk, get a claim ticket. Every time, you present the ticket and the clerk retrieves your items. All desks need access to the same safe.</p>
+  <p><strong>Stateless (Key Card):</strong> Your key card has the room number and access rights encoded on it. The door reads the card &mdash; no central database call. The card itself proves you belong.</p>
+</div>
+
+<hr>
+
+<h2>4. Hashing vs. Encryption</h2>
+<h3>Hashing</h3>
+<p><strong>One-way</strong> function. Fixed-size output (hash/digest). Deterministic, preimage-resistant, avalanche effect, collision-resistant. Examples: SHA-256, bcrypt, argon2.</p>
+
+<h3>Encryption</h3>
+<p><strong>Two-way</strong> function. Plaintext &rarr; ciphertext with a key, can be reversed with the correct key. Examples: AES (symmetric), RSA (asymmetric).</p>
+
+<h3>In JWTs</h3>
+<ul>
+  <li><strong>HS256:</strong> Server hashes header+payload with a secret key to produce signature (hashing).</li>
+  <li><strong>RS256:</strong> Server encrypts a hash with private key to create signature (encryption for integrity).</li>
+  <li><strong>JWE:</strong> Encrypts entire payload for confidentiality.</li>
+</ul>
+
+<div class="analogy">
+  <strong>&#129380; Analogy &mdash; Smoothie (Hash) vs. Lockbox (Encryption)</strong>
+  <p><strong>Hash = Smoothie:</strong> Put ingredients in a blender &mdash; you can't unblend them. But same recipe gives the same taste (deterministic).</p>
+  <p><strong>Encryption = Lockbox:</strong> Put a letter in a lockbox with a padlock. Only someone with the key can open it.</p>
+</div>
+
+<hr>
+
+<h2>5. Base64 Encoding</h2>
+<p>Binary-to-text encoding using 64 printable ASCII characters. <strong>Not encryption</strong> &mdash; trivially reversible. JWTs use <strong>Base64url</strong> (replaces <code>+/</code> with <code>-_</code>, strips <code>=</code> padding) for URL/header safety.</p>
+
+<div class="security-warning">
+  <strong>&#9888;&#65039; Critical: Base64 is NOT Encryption</strong>
+  <p>Because Base64 is trivially reversible, <strong>never</strong> put sensitive data in a JWT payload without encryption (JWE). The signature protects integrity, but the header and payload are readable by anyone who possesses the token.</p>
+</div>
+
+<div class="analogy">
+  <strong>&#128068; Analogy &mdash; Pig Latin</strong>
+  <p>Base64 is like Pig Latin &mdash; transforms text in a predictable, reversible way. It's useful for transport but provides zero secrecy. Anyone who knows the rules can instantly read your message.</p>
+</div>
+
+<hr>
+
+<h2>6. Digital Signatures</h2>
+<p>Provides <strong>integrity</strong> and <strong>authenticity</strong>. Proves: (1) message hasn't been tampered with, (2) was created by someone with the private key, (3) non-repudiation.</p>
+
+<h3>How They Work</h3>
+<ol>
+  <li><strong>Signing:</strong> Hash the message, encrypt hash with private key &rarr; signature.</li>
+  <li><strong>Verification:</strong> Decrypt signature with public key, compare hash.</li>
+</ol>
+
+<div class="interactive-tip">
+  <strong>&#128270; Key Insight &mdash; Stateless Verification</strong>
+  <p>Because JWT signatures use asymmetric cryptography, a microservice can validate a token using only the issuer's public key. No database lookup, no API call back to the auth server. The token is self-verifying.</p>
+</div>
+
+<div class="analogy">
+  <strong>&#128220; Analogy &mdash; Wax Seal on a Letter</strong>
+  <p>A wax seal with a signet ring proves: (1) the letter hasn't been opened (integrity), (2) it matches the sender's unique ring (authenticity), (3) the sender can't deny it (non-repudiation). Anyone who knows what the seal looks like (public key) can verify.</p>
+</div>
+
+<hr>
+
+<h2>7. Symmetric vs. Asymmetric Cryptography</h2>
+<table>
+  <tr><th>Property</th><th>Symmetric (HS256)</th><th>Asymmetric (RS256/ES256)</th></tr>
+  <tr><td>Keys</td><td>One shared secret</td><td>Private + Public key</td></tr>
+  <tr><td>Speed</td><td>Very fast</td><td>Slower</td></tr>
+  <tr><td>Key Distribution</td><td>Must share with every verifier</td><td>Public key freely shared</td></tr>
+  <tr><td>Scalability</td><td>Poor for microservices</td><td>Excellent</td></tr>
+  <tr><td>Forge-ability</td><td>Anyone with secret can forge</td><td>Only private key holder can sign</td></tr>
+</table>
+
+<div class="prerequisite-card">
+  <strong>Recommendation: Prefer Asymmetric</strong>
+  <p>Unless building a trivial single-server app, prefer RS256, ES256, or EdDSA. With symmetric keys, every microservice knows your signing secret &mdash; if one falls, the whole system falls.</p>
+</div>
+
+<div class="analogy">
+  <strong>&#128273; Analogy &mdash; Padlock Box vs. Signet Ring</strong>
+  <p><strong>Symmetric:</strong> Lock a box with a padlock, give copies of the key to everyone. Now anyone can lock <em>and</em> unlock (forge).</p>
+  <p><strong>Asymmetric:</strong> Press your unique signet ring into wax. Anyone with your business card (public key) can verify, but no one can forge your ring.</p>
+</div>
+
+<div class="interactive-tip">
+  <strong>&#128214; JWT Algorithm Name Decoder</strong>
+  <ul>
+    <li><strong>HS256</strong> &rarr; HMAC &rarr; <strong>Symmetric</strong> (shared secret)</li>
+    <li><strong>RS256</strong> &rarr; RSA &rarr; <strong>Asymmetric</strong> (private/public key)</li>
+    <li><strong>ES256</strong> &rarr; ECDSA &rarr; <strong>Asymmetric</strong> (elliptic curve, compact)</li>
+    <li><strong>EdDSA</strong> &rarr; Edwards-curve &rarr; <strong>Asymmetric</strong> (modern, fast)</li>
+  </ul>
+</div>
+
+<hr>
+
+<h2>8. History &amp; Motivation Behind JWTs</h2>
+<h3>The Problem: Session Era Scaling Crisis</h3>
+<p>Before JWTs, the dominant pattern was server-side sessions with cookies. Problems: session affinity (sticky sessions), centralized bottleneck (session DB), cross-domain issues, mobile unfriendly, CORS complexity.</p>
+
+<h3>The Birth of JWT</h3>
+<p>Published as <strong>RFC 7519</strong> in May 2015 by M. Jones, J. Bradley, N. Sakimura. Evolved from SWT (Simple Web Tokens) and SAML (Security Assertion Markup Language).</p>
+
+<div class="prerequisite-card">
+  <strong>The JWT Family of Standards</strong>
+  <ul>
+    <li><strong>JWS (RFC 7515):</strong> JSON Web Signature &mdash; signing (integrity + authenticity)</li>
+    <li><strong>JWE (RFC 7516):</strong> JSON Web Encryption &mdash; encryption (confidentiality)</li>
+    <li><strong>JWK (RFC 7517):</strong> JSON Web Key &mdash; key representation</li>
+    <li><strong>JWA (RFC 7518):</strong> JSON Web Algorithms &mdash; algorithm registry</li>
+    <li><strong>JWT (RFC 7519):</strong> JSON Web Token &mdash; overall format</li>
+  </ul>
+</div>
+
+<h3>What Problems JWTs Solve</h3>
+<ol>
+  <li><strong>Stateless Authentication at Scale</strong> &mdash; validate without DB lookups</li>
+  <li><strong>Cross-Domain Identity</strong> &mdash; token issued by one domain verified by another</li>
+  <li><strong>Microservice-Friendly</strong> &mdash; self-contained passport inspected by every service</li>
+  <li><strong>Mobile &amp; Native App Compatible</strong> &mdash; simple string, no cookies needed</li>
+  <li><strong>Delegation &amp; Scoped Access</strong> &mdash; granular claims for third-party access</li>
+</ol>
+
+<div class="analogy">
+  <strong>&#128477; Analogy &mdash; Diplomatic Passport</strong>
+  <p>A diplomatic passport is self-contained: photo, name, issuing country, visas. The border officer inspects security features (signature verification), reads visas (authorization claims), and <strong>does not call the issuing country</strong> &mdash; the passport is self-verifying.</p>
+</div>
+
+<hr>
+
+<h2>9. Common JWT Misconceptions</h2>
+<h3>&#10060; &ldquo;JWTs are encrypted by default&rdquo;</h3>
+<p>Wrong. Standard JWTs (JWS) are signed, not encrypted. The payload is Base64url-encoded &mdash; anyone can read it.</p>
+
+<h3>&#10060; &ldquo;The JWT secret must be kept from clients&rdquo;</h3>
+<p>The private key must be secret. The client <strong>must</strong> have the token &mdash; that's the whole point.</p>
+
+<h3>&#10060; &ldquo;JWTs replace sessions entirely&rdquo;</h3>
+<p>JWTs enable stateless auth but don't eliminate session management. Token revocation is hard. Hybrid approaches (short-lived JWTs + refresh tokens) are common.</p>
+
+<h3>&#10060; &ldquo;JWTs are a silver bullet for authentication&rdquo;</h3>
+<p>JWTs solve specific problems but introduce challenges: token size, revocation, key rotation, algorithm confusion, clock skew.</p>
+
+<div class="security-warning">
+  <strong>&#9888;&#65039; Security Warning &mdash; &ldquo;None&rdquo; Algorithm Attack</strong>
+  <p>One of the most famous JWT exploits: attacker sets <code>"alg": "none"</code>, removes the signature. Some old libraries accept it. <strong>Always</strong> configure your library to reject <code>none</code> and whitelist only expected algorithms.</p>
+</div>
+
+<hr>
+
+<h2>10. Learning Path: What Comes Next</h2>
+<div class="prerequisite-card">
+  <strong>Recommended Study Sequence</strong>
+  <ol>
+    <li><strong>JWT Structure:</strong> Three-part format (header.payload.signature) and registered claims</li>
+    <li><strong>JWT Signing Algorithms:</strong> Cryptographic operations for HS256, RS256, ES256, EdDSA</li>
+    <li><strong>Token Lifecycle:</strong> Issuance, expiration, refresh token rotation, secure storage</li>
+    <li><strong>JWT with OAuth 2.0 &amp; OIDC:</strong> Access tokens and ID tokens</li>
+    <li><strong>Best Practices &amp; Security:</strong> Algorithm confusion, key rotation, revocation, audience validation</li>
+    <li><strong>Advanced:</strong> JWE, JWK, nested JWTs, performance optimization</li>
+  </ol>
+</div>
+</div>
+
+<!-- ===== SECTION 2: STRUCTURE & THEORY ===== -->
+<div class="section" data-section="2">
+<h1 style="font-size:26px">&#128220; Section 2: JWT Structure &amp; Theory</h1>
+
+<h2>JWT Format: header.payload.signature</h2>
+<p>A JWT is three Base64URL-encoded segments separated by dots (<code>.</code>):</p>
+
+<pre><code>eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.
+eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.
+SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c</code></pre>
+
+<div class="diagram-box">&#9474;      HEADER         &#9474;          PAYLOAD           &#9474;        SIGNATURE         &#9474;
+&#9474;  {"alg":"HS256",   &#9474;  {"sub":"1234567890",   &#9474;  HMACSHA256(            &#9474;
+&#9474;   "typ":"JWT"}     &#9474;   "name":"John Doe",    &#9474;    base64(header)+"."+   &#9474;
+&#9474;                    &#9474;   "iat":1516239022}     &#9474;    base64(payload),      &#9474;
+&#9474;                    &#9474;                        &#9474;    secret)               &#9474;
+&#9474; Base64URL-encoded  &#9474;  Base64URL-encoded      &#9474;  Base64URL-encoded      &#9474;</div>
+
+<hr>
+
+<h2>Header</h2>
+<h3>typ (Type)</h3>
+<p>Declares the media type &mdash; almost always <code>"JWT"</code>.</p>
+
+<h3>alg (Algorithm)</h3>
+<p>The cryptographic algorithm used to sign the token. <strong>This is the most critical header field.</strong></p>
+
+<table>
+  <tr><th>alg Value</th><th>Algorithm</th><th>Type</th><th>Use Case</th></tr>
+  <tr><td>HS256</td><td>HMAC with SHA-256</td><td>Symmetric</td><td>Single service, server-to-server</td></tr>
+  <tr><td>RS256</td><td>RSA PKCS#1 v1.5 with SHA-256</td><td>Asymmetric</td><td>OAuth2, OIDC, microservices</td></tr>
+  <tr><td>ES256</td><td>ECDSA with P-256 and SHA-256</td><td>Asymmetric</td><td>Modern systems, smaller keys</td></tr>
+  <tr><td>EdDSA</td><td>Edwards-curve Digital Signature</td><td>Asymmetric</td><td>Modern, high-performance</td></tr>
+  <tr><td>none</td><td>No signature</td><td>None</td><td><strong>Never use in production</strong></td></tr>
+</table>
+
+<div class="interactive-tip">
+  <strong>&#9888;&#65039; Algorithm Confusion Attack</strong>
+  <p>If your server accepts tokens signed with RS256 but doesn't validate the algorithm, an attacker changes <code>alg</code> to <code>HS256</code> and signs with the <em>public</em> RSA key (which is public). Since HMAC uses a secret, if the server uses the public key as the HMAC secret, the forged token verifies. <strong>Always validate the expected algorithm.</strong></p>
+</div>
+
+<h3>kid (Key ID)</h3>
+<p>A hint indicating <em>which</em> key was used to sign. Essential when rotating keys or having multiple active signing keys.</p>
+
+<hr>
+
+<h2>Payload</h2>
+<p>The claims set &mdash; statements about an entity (usually the user) and metadata.</p>
+
+<h3>Registered Claims</h3>
+<table>
+  <tr><th>Claim</th><th>Full Name</th><th>Description</th></tr>
+  <tr><td><code>iss</code></td><td>Issuer</td><td>Identifies the token issuer (URI)</td></tr>
+  <tr><td><code>sub</code></td><td>Subject</td><td>Identifies the subject (user ID)</td></tr>
+  <tr><td><code>aud</code></td><td>Audience</td><td>Intended recipients (URI or array)</td></tr>
+  <tr><td><code>exp</code></td><td>Expiration Time</td><td>Expiry timestamp (NumericDate)</td></tr>
+  <tr><td><code>nbf</code></td><td>Not Before</td><td>Token not valid before this time</td></tr>
+  <tr><td><code>iat</code></td><td>Issued At</td><td>Token issuance time</td></tr>
+  <tr><td><code>jti</code></td><td>JWT ID</td><td>Unique token identifier (for revocation)</td></tr>
+</table>
+
+<div class="interactive-tip">
+  <strong>&#128339; NumericDate Format</strong>
+  <p>Seconds since Unix epoch (1970-01-01T00:00:00Z UTC). Always use UTC. Clock skew tolerance of 30&ndash;60 seconds is applied during validation.</p>
+</div>
+
+<h3>Public Claims</h3>
+<p>Custom claims registered in IANA registry or defined with collision-resistant names (e.g., URIs).</p>
+
+<h3>Private Claims</h3>
+<p>Custom claims agreed upon between issuer and consumer. Not registered or namespaced. Use caution to avoid collisions.</p>
+
+<div class="interactive-tip">
+  <strong>&#128230; Best Practice: Keep Payload Small</strong>
+  <p>JWTs are sent on every request. Include only what services need (user ID, roles). Aim for under 1 KB total. Fetch additional data from DB/cache as needed.</p>
+</div>
+
+<hr>
+
+<h2>Signature</h2>
+<p>The third segment ensuring <strong>integrity</strong> and <strong>authenticity</strong>.</p>
+
+<h3>How Signatures Are Created</h3>
+<pre><code>// HS256
+signature = HMACSHA256(base64UrlEncode(header) + "." + base64UrlEncode(payload), secret)
+
+// RS256
+signature = RSASHA256(base64UrlEncode(header) + "." + base64UrlEncode(payload), privateKey)</code></pre>
+
+<h3>Verification Flow</h3>
+<div class="diagram-box">Received JWT
+     &#9474;
+     &#9474; split on '.'
+     &#9500;&#9474; Header
+     &#9500;&#9474; Payload
+     &#9492;&#9474; Signature
+          &#9474;
+base64(header) + "." + base64(payload)
+          &#9474;
+          +--- Signing Key
+          &#9474;
+     Compute Signature
+          &#9474;
+     Compare with received signature
+          &#9474;
+     &#9500;&#9474; Match &rarr; ACCEPT
+     &#9492;&#9474; No match &rarr; REJECT</div>
+
+<h3>Symmetric vs. Asymmetric</h3>
+<table>
+  <tr><th>Property</th><th>Symmetric (HS256)</th><th>Asymmetric (RS256/ES256)</th></tr>
+  <tr><td>Keys</td><td>One shared secret</td><td>Private key + Public key</td></tr>
+  <tr><td>Key Distribution</td><td>Must share with every verifier</td><td>Public key freely distributed</td></tr>
+  <tr><td>Scalability</td><td>Poor &mdash; every service needs the secret</td><td>Excellent &mdash; only issuer holds private key</td></tr>
+  <tr><td>Performance</td><td>Very fast</td><td>Slower (esp. RSA)</td></tr>
+</table>
+
+<hr>
+
+<h2>JWT Lifecycle</h2>
+<div class="diagram-box">CREATED  &rarr;  ACTIVE  &rarr;  EXPIRED
+                   &#9474;
+                   &#9492;  REVOKED (via blocklist)</div>
+
+<table>
+  <tr><th>State</th><th>Description</th><th>Valid?</th></tr>
+  <tr><td>Created</td><td>Token issued but not yet valid (before nbf)</td><td>&#10060;</td></tr>
+  <tr><td>Active</td><td>Within validity window (nbf &le; now &lt; exp)</td><td>&#9989;</td></tr>
+  <tr><td>Expired</td><td>Past expiration time</td><td>&#10060;</td></tr>
+  <tr><td>Revoked</td><td>Explicitly invalidated (jti blocklist)</td><td>&#10060;</td></tr>
+</table>
+
+<h3>Refresh Token Flow</h3>
+<pre><code>Login &rarr; { access_token (15min), refresh_token (7 days) }
+API call with access_token
+401 Expired &rarr; POST /auth/refresh { refresh_token }
+&rarr; { new access_token, new refresh_token (rotated) }
+Retry API with new access_token</code></pre>
+
+<hr>
+
+<h2>Real-World Analogies</h2>
+
+<div class="analogy">
+  <strong>&#128372; JWT as a Passport</strong>
+  <p><strong>Header:</strong> Passport cover &mdash; announces "this is a passport" (typ) and issuing country (alg). <strong>Payload:</strong> Data page &mdash; name (sub), issuing country (iss), expiration (exp). <strong>Signature:</strong> Hologram &amp; embedded chip &mdash; only the issuing government can create a valid passport, but anyone with a reader can verify.</p>
+</div>
+
+<div class="analogy">
+  <strong>&#9999;&#65039; JWT as a Signed Document</strong>
+  <p>A manager writes a recommendation letter on company letterhead (header), writes the content (payload), and signs it with a pen (signature). The new employer recognizes the signature (public key), checks the date, and verifies it hasn't been altered.</p>
+</div>
+
+<div class="analogy">
+  <strong>&#127915; JWT as a Concert Ticket with RFID Chip</strong>
+  <p>Ticket design (header), seat info (payload), RFID chip (signature). Scan it at the gate &mdash; the chip proves authenticity. Photocopying won't work because the chip doesn't scan (signature fails). Each ticket has a unique jti invalidated after first use.</p>
+</div>
+
+<hr>
+
+<h2>Common JWT Vulnerabilities &amp; Mitigations</h2>
+<table>
+  <tr><th>Vulnerability</th><th>Mitigation</th></tr>
+  <tr><td>Algorithm Confusion</td><td>Always validate expected algorithm; use kid to pin keys</td></tr>
+  <tr><td>alg: none</td><td>Reject none; whitelist allowed algorithms</td></tr>
+  <tr><td>Weak HMAC Secret</td><td>Use &ge;256-bit random secret; prefer asymmetric</td></tr>
+  <tr><td>Token Injection via JWKS</td><td>Validate JWKS URLs against whitelist; use HTTPS</td></tr>
+  <tr><td>Expired Token Acceptance</td><td>Always check exp with clock skew tolerance</td></tr>
+  <tr><td>Information Disclosure</td><td>Never put secrets in payload; use JWE for sensitive data</td></tr>
+  <tr><td>Token Sidejacking</td><td>HTTPS; httpOnly cookies; CSP; short lifetimes</td></tr>
+</table>
+</div>
+
+<!-- ===== SECTION 3: IMPLEMENTATION & SECURITY ===== -->
+<div class="section" data-section="3">
+<h1 style="font-size:26px">&#128737;&#65039; Section 3: Implementation &amp; Security</h1>
+
+<h2>1. Generating &amp; Signing JWTs</h2>
+
+<h3>JavaScript (Node.js) &mdash; HS256</h3>
+<pre><code>const jwt = require("jsonwebtoken");
+const payload = {
+  userId: "a1b2c3d4",
+  role: "editor",
+  iat: Math.floor(Date.now() / 1000),
+  exp: Math.floor(Date.now() / 1000) + 3600
+};
+const SECRET = "your-256-bit-secret-minimum";
+const token = jwt.sign(payload, SECRET, { algorithm: "HS256" });</code></pre>
+
+<h3>JavaScript (Node.js) &mdash; RS256</h3>
+<pre><code>const jwt = require("jsonwebtoken");
+const fs = require("fs");
+const privateKey = fs.readFileSync("private.pem", "utf8");
+const payload = { userId: "a1b2c3d4", role: "editor" };
+const token = jwt.sign(payload, privateKey, { algorithm: "RS256" });
+// Verify with public key
+const decoded = jwt.verify(token, publicKey, { algorithms: ["RS256"] });</code></pre>
+
+<h3>Python &mdash; HS256 &amp; RS256</h3>
+<pre><code>import jwt
+from datetime import datetime, timedelta
+
+# HS256
+payload = {"userId": "a1b2c3d4", "exp": datetime.utcnow() + timedelta(hours=1)}
+token = jwt.encode(payload, "secret", algorithm="HS256")
+
+# RS256
+with open("private.pem", "rb") as f: private_key = f.read()
+with open("public.pem", "rb") as f: public_key = f.read()
+token = jwt.encode(payload, private_key, algorithm="RS256")
+decoded = jwt.decode(token, public_key, algorithms=["RS256"])</code></pre>
+
+<div class="security-warning">
+  <strong>&#9888;&#65039; Never hardcode secrets in source code.</strong> Use environment variables or a secrets manager. For HS256, the secret must be at least 256 bits (32 bytes) of cryptographically random data.
+</div>
+
+<hr>
+
+<h2>2. Verifying JWTs</h2>
+<p><strong>Always</strong> explicitly specify the <code>algorithms</code> parameter. Never auto-detect &mdash; that causes algorithm confusion attacks.</p>
+
+<pre><code>// JavaScript
+try {
+  const decoded = jwt.verify(token, SECRET, {
+    algorithms: ["HS256"],
+    maxAge: "1h"
+  });
+} catch (err) {
+  if (err instanceof jwt.TokenExpiredError) { /* refresh */ }
+  else { /* invalid */ }
+}
+
+// Python
+try:
+  decoded = jwt.decode(token, SECRET, algorithms=["HS256"],
+    options={"require": ["exp", "iat"]})
+except jwt.ExpiredSignatureError:
+  print("Token expired")</code></pre>
+
+<hr>
+
+<h2>3. Client-Side Storage: Where to Keep JWTs</h2>
+<table>
+  <tr><th>Storage</th><th>Pros</th><th>Cons</th></tr>
+  <tr><td><strong>httpOnly Secure SameSite Cookie</strong></td><td>Immune to XSS; auto-sent</td><td>CSRF risk (mitigate with SameSite)</td></tr>
+  <tr><td><strong>In-Memory</strong></td><td>Immune to XSS and CSRF</td><td>Lost on refresh; complex</td></tr>
+  <tr><td><strong>localStorage</strong></td><td>Simple; persists across tabs</td><td><strong>Vulnerable to XSS</strong></td></tr>
+  <tr><td><strong>sessionStorage</strong></td><td>Cleared on tab close</td><td>Same XSS vulnerability</td></tr>
+</table>
+
+<div class="interactive-tip">
+  <strong>&#128161; Recommended: httpOnly + Secure + SameSite cookie</strong>
+  <p>For most web apps, this is the safest option. The BFF (Backend-for-Frontend) pattern is even stronger: the JWT never touches the browser at all.</p>
+</div>
+
+<hr>
+
+<h2>4. How to Send JWTs: Bearer Header</h2>
+<pre><code>// Standard format
+Authorization: Bearer &lt;token&gt;
+
+// Fetch API
+fetch("https://api.example.com/protected", {
+  headers: { "Authorization": `Bearer ${token}` }
+});
+
+// Axios interceptor (auto-attach)
+axios.interceptors.request.use(config => {
+  config.headers.Authorization = `Bearer ${getToken()}`;
+  return config;
+});
+
+// Express middleware
+function authenticate(req, res, next) {
+  const auth = req.headers.authorization;
+  if (!auth || !auth.startsWith("Bearer "))
+    return res.status(401).json({ error: "Missing token" });
+  const token = auth.split(" ")[1];
+  try {
+    req.user = jwt.verify(token, SECRET, { algorithms: ["HS256"] });
+    next();
+  } catch { res.status(401).json({ error: "Invalid token" }); }
+}</code></pre>
+
+<hr>
+
+<h2>5. Common Security Vulnerabilities &amp; Attacks</h2>
+
+<h3>5.1 None Algorithm Attack</h3>
+<pre><code>// Attacker crafts:
+// Header:  {"alg":"none","typ":"JWT"}
+// Payload: {"userId":"admin","role":"superuser"}
+// Token:   eyJhbGciOiJub25lIn0.eyJ1c2VySWQiOiJhZG1pbiJ9.
+
+// Mitigation: always use verify() with explicit algorithms
+const decoded = jwt.verify(token, SECRET, { algorithms: ["HS256", "RS256"] });
+// This rejects alg: "none"</code></pre>
+
+<h3>5.2 Algorithm Confusion</h3>
+<pre><code>// Attack: Server uses RS256, attacker changes alg to HS256,
+// signs with the PUBLIC key as HMAC secret.
+// The server uses publicKey as HMAC secret &rarr; verification passes!
+
+// VULNERABLE:
+jwt.verify(token, publicKey);  // Auto-detects HS256 from header
+
+// SECURE:
+jwt.verify(token, publicKey, { algorithms: ["RS256"] });
+// Header says HS256, not in whitelist &rarr; REJECTED</code></pre>
+
+<div class="analogy">
+  <strong>&#128273; Analogy &mdash; The Trusted Stamp</strong>
+  <p>Imagine a club that stamps hands with special ink. The bouncer checks with a UV light (public key). An attacker dips the UV light itself in ink and stamps their hand. The light glows, and the bouncer lets them in. The attacker used the verification tool as a stamping tool &mdash; that's algorithm confusion.</p>
+</div>
+
+<h3>5.3 Key Confusion &amp; JWK Injection</h3>
+<p>Attacker provides their own public key via <code>jwk</code> header. Disable <code>jwk</code>/<code>jku</code> processing in your library.</p>
+
+<h3>5.4 Timing Attacks</h3>
+<p>Use constant-time comparison. Reputable JWT libraries already use it &mdash; keep your library updated.</p>
+
+<table>
+  <tr><th>Attack</th><th>Severity</th><th>One-Line Mitigation</th></tr>
+  <tr><td>None algorithm</td><td>&#128308; Critical</td><td>Explicit <code>algorithms</code> array in verify()</td></tr>
+  <tr><td>Algorithm confusion</td><td>&#128308; Critical</td><td>Never auto-detect; whitelist algorithms</td></tr>
+  <tr><td>Key confusion</td><td>&#128308; Critical</td><td>Disable jwk/jku; pin trusted keys</td></tr>
+  <tr><td>Token theft</td><td>&#128308; Critical</td><td>Short expiry + rotation + reuse detection</td></tr>
+  <tr><td>XSS (token theft)</td><td>&#128308; Critical</td><td>httpOnly cookies + CSP + sanitization</td></tr>
+  <tr><td>CSRF</td><td>&#128307; High</td><td>SameSite=Strict + anti-CSRF tokens</td></tr>
+  <tr><td>Timing attack</td><td>&#128993; Medium</td><td>Use reputable library (constant-time)</td></tr>
+</table>
+
+<hr>
+
+<h2>6. Token Expiration &amp; Refresh Strategies</h2>
+<table>
+  <tr><th>Property</th><th>Access Token</th><th>Refresh Token</th></tr>
+  <tr><td>Lifetime</td><td>5&ndash;15 minutes</td><td>Days to months</td></tr>
+  <tr><td>Purpose</td><td>Sent with every API call</td><td>Only used to get new access tokens</td></tr>
+  <tr><td>Storage</td><td>Memory / httpOnly cookie</td><td>Secure storage / rotated on use</td></tr>
+  <tr><td>Revocable?</td><td>Hard (stateless)</td><td>Yes (stored server-side)</td></tr>
+</table>
+
+<div class="analogy">
+  <strong>&#127976; Analogy &mdash; Hotel Key Cards</strong>
+  <p><strong>Access token:</strong> Room key card &mdash; gets you into your room and the gym, but expires after 15 minutes. <strong>Refresh token:</strong> Photo ID at the front desk &mdash; you don't carry it around, only use it to get a new key card. The front desk can invalidate it if stolen.</p>
+</div>
+
+<hr>
+
+<h2>7. Best Practices Checklist</h2>
+<h3>Do &#9989;</h3>
+<ul>
+  <li>Use HTTPS exclusively</li>
+  <li>Keep access tokens short-lived (5&ndash;15 min)</li>
+  <li>Explicitly restrict algorithms in verify()</li>
+  <li>Validate exp, nbf, iss, aud, iat</li>
+  <li>Use httpOnly Secure SameSite cookies</li>
+  <li>Implement refresh token rotation + reuse detection</li>
+  <li>Keep libraries updated</li>
+</ul>
+
+<h3>Don't &#10060;</h3>
+<ul>
+  <li>Never store secrets in JWTs (payload is readable)</li>
+  <li>Never accept alg: "none"</li>
+  <li>Never use jwt.decode() for auth (no verification)</li>
+  <li>Never put sensitive data (PII, credit cards) in payload</li>
+  <li>Never roll your own crypto</li>
+  <li>Never hardcode secrets</li>
+</ul>
+
+<div class="security-warning">
+  <strong>&#9888;&#65039; Final Exam Check:</strong>
+  <p>1. Explicit algorithms in verify()? 2. Validating exp/iss/aud? 3. Access token lifetime &le;15 min? 4. httpOnly + Secure + SameSite cookies? 5. Refresh token rotation + reuse detection? If all five are "yes," you're in good shape.</p>
+</div>
+</div>
+
+<!-- ===== SECTION 4: ADVANCED ===== -->
+<div class="section" data-section="4">
+<h1 style="font-size:26px">&#128640; Section 4: Advanced Topics &amp; Real-World Applications</h1>
+
+<h2>JWT in OAuth 2.0 and OpenID Connect</h2>
+<h3>Access Tokens (OAuth 2.0)</h3>
+<p>Grant client permission to access resources on behalf of a resource owner. Modern deployments use JWT access tokens so the resource server can validate without calling back to the authorization server.</p>
+
+<h3>ID Tokens (OpenID Connect)</h3>
+<p>Proves the user has been authenticated. Contains identity claims (name, email, picture, etc.). Always a JWT.</p>
+
+<table>
+  <tr><th>Feature</th><th>Access Token</th><th>ID Token</th></tr>
+  <tr><td>Purpose</td><td>Authorize access to resources</td><td>Prove authentication</td></tr>
+  <tr><td>Standard</td><td>OAuth 2.0</td><td>OpenID Connect</td></tr>
+  <tr><td>Consumed by</td><td>Resource Server (API)</td><td>Client Application</td></tr>
+  <tr><td>Required claims</td><td>aud, scope, exp</td><td>iss, sub, aud, exp, iat, nonce</td></tr>
+</table>
+
+<hr>
+
+<h2>Refresh Tokens and Rotation</h2>
+<p><strong>Refresh Token Rotation (RTR):</strong> Each refresh returns a <em>new</em> refresh token and invalidates the old one. Creates a self-healing chain. <strong>Reuse Detection:</strong> If a rotated token is used again, the server assumes theft and revokes all tokens for that user.</p>
+
+<div class="interactive-tip">
+  <strong>&#9888;&#65039; Always store refresh tokens in httpOnly Secure SameSite cookies &mdash; never localStorage.</strong>
+</div>
+
+<hr>
+
+<h2>JWT vs Session Cookies</h2>
+<table>
+  <tr><th>Dimension</th><th>JWT (Stateless)</th><th>Session Cookies</th></tr>
+  <tr><td>State location</td><td>Embedded in token</td><td>Server-side (DB/Redis)</td></tr>
+  <tr><td>Scaling</td><td>Any server can validate</td><td>Needs shared session store</td></tr>
+  <tr><td>Revocation</td><td>Hard (blocklist needed)</td><td>Easy (delete session)</td></tr>
+  <tr><td>Cross-origin friendly</td><td>Yes (Authorization header)</td><td>CORS/Cookie limitations</td></tr>
+  <tr><td>Mobile/CLI friendly</td><td>Yes</td><td>Not really</td></tr>
+</table>
+
+<div class="analogy">
+  <strong>&#127915; Analogy &mdash; Theme Park Pass</strong>
+  <p><strong>Session Cookie:</strong> A locker key. Give the park your backpack, they give you a key. Every time you want something, hand the key back. <strong>JWT:</strong> A lanyard pass with your name, photo, and ticket level printed on it. Any guard at any gate can look at it and know what you're allowed to do.</p>
+</div>
+
+<hr>
+
+<h2>JWE vs JWS</h2>
+<table>
+  <tr><th>Property</th><th>JWS (Signed)</th><th>JWE (Encrypted)</th></tr>
+  <tr><td>Confidentiality</td><td>&#10060;</td><td>&#9989;</td></tr>
+  <tr><td>Integrity</td><td>&#9989;</td><td>&#9989;</td></tr>
+  <tr><td>Non-repudiation</td><td>&#9989;</td><td>&#10060; (unless nested)</td></tr>
+  <tr><td>Size overhead</td><td>Small</td><td>Larger</td></tr>
+  <tr><td>Structure</td><td>header.payload.sig</td><td>header.enc_key.iv.ciphertext.tag</td></tr>
+</table>
+
+<div class="interactive-tip">
+  <strong>&#128161; Nested JWT:</strong> A JWT can be both signed and encrypted. First sign the payload (JWS), then encrypt the entire JWS as the payload of a JWE. Get integrity <em>and</em> confidentiality.
+</div>
+
+<hr>
+
+<h2>JWK &amp; JWKS Endpoints</h2>
+<p>A <strong>JWKS endpoint</strong> (e.g., <code>https://auth.myco.com/.well-known/jwks.json</code>) returns public keys for token verification. The <code>kid</code> in the JWT header matches one of these keys, enabling key rotation without downtime.</p>
+
+<pre><code>{
+  "keys": [
+    {
+      "kty": "RSA",
+      "kid": "key-id-1",
+      "use": "sig",
+      "alg": "RS256",
+      "n": "0vx7ago...",
+      "e": "AQAB"
+    }
+  ]
+}</code></pre>
+
+<h3>Key Rotation Workflow</h3>
+<ol>
+  <li>Auth server generates new key pair, adds public key to JWKS with new <code>kid</code></li>
+  <li>New JWTs signed with new key, carry new <code>kid</code></li>
+  <li>Resource servers fetch JWKS periodically (cached with short TTL)</li>
+  <li>Old JWTs still verifiable because JWKS still contains old key</li>
+  <li>Once old tokens expire, old key removed from JWKS</li>
+</ol>
+
+<hr>
+
+<h2>JWT in Microservices</h2>
+<h3>Pattern 1: Pass-Through</h3>
+<p>API gateway validates JWT, forwards <em>same</em> JWT to downstream services. Each service validates independently using JWKS.</p>
+
+<h3>Pattern 2: Token Exchange</h3>
+<p>Service calls auth server to exchange incoming token for a new token with narrower scope and audience.</p>
+
+<h3>Pattern 3: Client Credentials</h3>
+<p>Backend services authenticate via OAuth 2.0 client credentials grant, receive JWT access token for service-to-service calls.</p>
+
+<div class="interactive-tip">
+  <strong>&#127959;&#65039; Keep JWTs small in microservices.</strong> Every service adds the token to logs, queue messages, and tracing headers. A 4 KB token x 10 services x 10,000 req/s adds significant overhead.
+</div>
+
+<hr>
+
+<h2>JWT in SSO</h2>
+<ol>
+  <li>User visits App A &rarr; redirected to IdP</li>
+  <li>IdP authenticates user</li>
+  <li>IdP issues ID token (JWT) + access token</li>
+  <li>App A validates ID token &rarr; creates local session</li>
+  <li>User visits App B &rarr; redirected to IdP</li>
+  <li>IdP sees existing session (cookie at IdP domain) &rarr; issues new ID token for App B without re-prompting</li>
+</ol>
+
+<hr>
+
+<h2>JWT in API Gateways</h2>
+<p>Gateways offload JWT validation from individual services:</p>
+<ul>
+  <li><strong>Validate:</strong> Signature, expiry, issuer, audience</li>
+  <li><strong>Inject:</strong> Claims as HTTP headers (X-User-Id, X-User-Role)</li>
+  <li><strong>Enforce:</strong> Reject invalid tokens before reaching internal services</li>
+  <li><strong>Rate-limit:</strong> Different limits per user based on claims</li>
+</ul>
+
+<hr>
+
+<h2>Performance Considerations</h2>
+<table>
+  <tr><th>Algorithm</th><th>Token Size (approx)</th><th>Verify Speed (relative)</th></tr>
+  <tr><td>HS256</td><td>300&ndash;600 bytes</td><td>1x (fastest)</td></tr>
+  <tr><td>RS256 (2048-bit)</td><td>1&ndash;2 KB</td><td>10&ndash;20x slower</td></tr>
+  <tr><td>ES256 (P-256)</td><td>500&ndash;700 bytes</td><td>~2x slower</td></tr>
+  <tr><td>EdDSA (Ed25519)</td><td>~500 bytes</td><td>~1.5x slower</td></tr>
+</table>
+
+<h3>Optimization Tips</h3>
+<ul>
+  <li>Use HS256 for service-to-service within trusted networks</li>
+  <li>Prefer ES256 or EdDSA over RS256 (smaller, faster)</li>
+  <li>Minimize claims &mdash; keep tokens under 1 KB</li>
+  <li>Cache JWKS aggressively (5-min TTL, background refresh)</li>
+  <li>Validate at gateway level, not per-service</li>
+</ul>
+
+<hr>
+
+<h2>Real-World Case Studies</h2>
+<h3>Auth0 / Okta</h3>
+<p>Billions of JWTs daily. RS256 per tenant, JWKS endpoints, refresh token rotation, custom claims via Actions/Rules.</p>
+
+<h3>Netflix (Guard)</h3>
+<p>JWT-based auth for thousands of microservices. 15-minute token lifetime, sidecar token agent, fine-grained scopes, JWKS via internal KMS with auto-rotation.</p>
+
+<h3>Google</h3>
+<p>OAuth 2.0 + OIDC. Public JWKS at <code>https://www.googleapis.com/oauth2/v3/certs</code>. RS256 with key rotation every few hours. Token exchange pattern (RFC 8693).</p>
+
+<h3>Stripe</h3>
+<p>Uses JWTs for idempotency keys. Token encodes request hash, timestamp, client ID for exactly-once processing.</p>
+
+<hr>
+
+<h2>More Analogies</h2>
+
+<div class="analogy">
+  <strong>&#9992;&#65039; Boarding Pass &mdash; JWT</strong>
+  <p>Your boarding pass has claims: name, gate, seat, boarding group. The QR code is the signature. At security, gate, and jet bridge, each agent validates independently. No one calls a central database. A fake QR code gets rejected &mdash; that's JWS integrity.</p>
+</div>
+
+<div class="analogy">
+  <strong>&#128477; Diplomatic Passport &mdash; Refresh Tokens</strong>
+  <p>A diplomatic passport (access token) gets you into embassies but expires every 4 hours. You carry a diplomatic ID card (refresh token) that lets you get a new passport without full visa process. If stolen, you report it, and the embassy invalidates it &mdash; refresh token rotation.</p>
+</div>
+
+<div class="analogy">
+  <strong>&#128274; Courier Service &mdash; Nested JWT</strong>
+  <p>Put a signed contract (JWS) into a locked briefcase (JWE). The courier can't read it. The recipient unlocks the briefcase, verifies your signature. Briefcase ensures confidentiality; signature ensures authenticity.</p>
+</div>
+
+<hr>
+
+<h2>Summary of Best Practices</h2>
+<table>
+  <tr><th>Aspect</th><th>Recommendation</th></tr>
+  <tr><td>Algorithm</td><td>ES256/EdDSA for asymmetric; HS256 for service-to-service</td></tr>
+  <tr><td>Expiration</td><td>Access: 15&ndash;60 min. ID tokens: 5&ndash;10 min.</td></tr>
+  <tr><td>Transmission</td><td>HTTPS only; Authorization: Bearer header</td></tr>
+  <tr><td>Client storage</td><td>httpOnly Secure SameSite cookie</td></tr>
+  <tr><td>Key rotation</td><td>Every 30&ndash;90 days; JWKS with overlapping keys</td></tr>
+  <tr><td>Revocation</td><td>Short expiry + refresh rotation + blocklist</td></tr>
+  <tr><td>Validation</td><td>Signature, exp, nbf, iss, aud, kid; use reputable library</td></tr>
+</table>
+</div>
+
+<!-- ===== INTERACTIVE JWT DECODER ===== -->
+<h2 style="margin-top:60px">&#128295; Interactive JWT Decoder</h2>
+<p>Paste a JWT below to decode its header and payload. Try it with: <code>eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c</code></p>
+
+<div class="jwt-decoder">
+  <textarea id="jwtInput" placeholder="Paste your JWT here...">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c</textarea>
+  <button class="decode-btn" onclick="decodeJWT()">&#9654; Decode Token</button>
+  <div class="result" id="jwtResult">
+    <div class="part-label" style="color:var(--accent)">Header (algorithm + type):</div>
+    <div class="part part-header" id="jwtHeader"></div>
+    <div class="part-label" style="color:var(--analogy-border)">Payload (claims):</div>
+    <div class="part part-payload" id="jwtPayload"></div>
+    <div class="part-label" style="color:var(--sec-border)">Signature (hex):</div>
+    <div class="part part-sig" id="jwtSig"></div>
+    <div id="jwtValid" style="margin-top:8px;font-weight:600"></div>
+  </div>
+</div>
+
+<!-- ===== QUIZ ===== -->
+<h2 style="margin-top:60px">&#128218; Knowledge Check</h2>
+<p>Test your understanding of JWTs with these questions.</p>
+
+<div class="quiz-card">
+  <div class="q">1. What does "stateless" mean in the context of JWTs?</div>
+  <div class="opts">
+    <label><input type="radio" name="q1" value="a"> The server stores session data in a database</label>
+    <label><input type="radio" name="q1" value="b"> The server does not store client context between requests &mdash; all info is in the token</label>
+    <label><input type="radio" name="q1" value="c"> JWTs cannot be used with HTTP</label>
+    <label><input type="radio" name="q1" value="d"> The token is encrypted and cannot be read by the client</label>
+  </div>
+  <button class="check-btn" onclick="checkQuiz(1,'b')">Check Answer</button>
+  <div class="ans" id="ans1" data-correct-answer="<strong>&#9989; Correct!</strong> Stateless means the server doesn't store session data &mdash; every request carries its own authentication context inside the JWT."><strong>&#9989; Correct!</strong> Stateless means the server doesn't store session data &mdash; every request carries its own authentication context inside the JWT.</div>
+</div>
+
+<div class="quiz-card">
+  <div class="q">2. Which attack occurs when an attacker changes the alg from RS256 to HS256 and signs with the public key?</div>
+  <div class="opts">
+    <label><input type="radio" name="q2" value="a"> None algorithm attack</label>
+    <label><input type="radio" name="q2" value="b"> Algorithm confusion attack</label>
+    <label><input type="radio" name="q2" value="c"> Timing attack</label>
+    <label><input type="radio" name="q2" value="d"> JWK injection attack</label>
+  </div>
+  <button class="check-btn" onclick="checkQuiz(2,'b')">Check Answer</button>
+  <div class="ans" id="ans2" data-correct-answer="<strong>&#9989; Correct!</strong> Algorithm confusion exploits the asymmetry between how symmetric (HS256) and asymmetric (RS256) algorithms use keys."><strong>&#9989; Correct!</strong> Algorithm confusion exploits the asymmetry between how symmetric (HS256) and asymmetric (RS256) algorithms use keys.</div>
+</div>
+
+<div class="quiz-card">
+  <div class="q">3. What is the recommended client-side storage mechanism for JWTs in web applications?</div>
+  <div class="opts">
+    <label><input type="radio" name="q3" value="a"> localStorage</label>
+    <label><input type="radio" name="q3" value="b"> sessionStorage</label>
+    <label><input type="radio" name="q3" value="c"> httpOnly Secure SameSite cookie</label>
+    <label><input type="radio" name="q3" value="d"> URL query parameters</label>
+  </div>
+  <button class="check-btn" onclick="checkQuiz(3,'c')">Check Answer</button>
+  <div class="ans" id="ans3" data-correct-answer="<strong>&#9989; Correct!</strong> httpOnly cookies are not accessible via JavaScript, providing protection against XSS-based token theft."><strong>&#9989; Correct!</strong> httpOnly cookies are not accessible via JavaScript, providing protection against XSS-based token theft.</div>
+</div>
+
+<div class="quiz-card">
+  <div class="q">4. Which claim identifies the intended recipient(s) of a JWT?</div>
+  <div class="opts">
+    <label><input type="radio" name="q4" value="a"> iss</label>
+    <label><input type="radio" name="q4" value="b"> sub</label>
+    <label><input type="radio" name="q4" value="c"> exp</label>
+    <label><input type="radio" name="q4" value="d"> aud</label>
+  </div>
+  <button class="check-btn" onclick="checkQuiz(4,'d')">Check Answer</button>
+  <div class="ans" id="ans4" data-correct-answer="<strong>&#9989; Correct!</strong> The <code>aud</code> (audience) claim identifies the recipients the JWT is intended for. Each recipient must verify it includes themselves."><strong>&#9989; Correct!</strong> The <code>aud</code> (audience) claim identifies the recipients the JWT is intended for. Each recipient must verify it includes themselves.</div>
+</div>
+
+<div class="quiz-card">
+  <div class="q">5. What is the purpose of refresh token rotation?</div>
+  <div class="opts">
+    <label><input type="radio" name="q5" value="a"> To make tokens smaller</label>
+    <label><input type="radio" name="q5" value="b"> To issue a new refresh token each time one is used, invalidating the old one &mdash; limiting theft damage</label>
+    <label><input type="radio" name="q5" value="c"> To encrypt the token payload</label>
+    <label><input type="radio" name="q5" value="d"> To change the algorithm from HS256 to RS256</label>
+  </div>
+  <button class="check-btn" onclick="checkQuiz(5,'b')">Check Answer</button>
+  <div class="ans" id="ans5" data-correct-answer="<strong>&#9989; Correct!</strong> Refresh token rotation creates a self-healing chain: each refresh invalidates the old token, limiting the window of abuse if a token is stolen."><strong>&#9989; Correct!</strong> Refresh token rotation creates a self-healing chain: each refresh invalidates the old token, limiting the window of abuse if a token is stolen.</div>
+</div>
+
+<div class="quiz-card">
+  <div class="q">6. Is the payload of a standard JWT (JWS) encrypted?</div>
+  <div class="opts">
+    <label><input type="radio" name="q6" value="a"> Yes, the payload is fully encrypted</label>
+    <label><input type="radio" name="q6" value="b"> No, it's only Base64url-encoded &mdash; anyone can read it by decoding</label>
+    <label><input type="radio" name="q6" value="c"> Only if RSA is used</label>
+    <label><input type="radio" name="q6" value="d"> It depends on the algorithm</label>
+  </div>
+  <button class="check-btn" onclick="checkQuiz(6,'b')">Check Answer</button>
+  <div class="ans" id="ans6" data-correct-answer="<strong>&#9989; Correct!</strong> Standard JWTs (JWS) are signed, not encrypted. The payload is Base64url-encoded, which is trivially reversible. Use JWE for encryption."><strong>&#9989; Correct!</strong> Standard JWTs (JWS) are signed, not encrypted. The payload is Base64url-encoded, which is trivially reversible. Use JWE for encryption.</div>
+</div>
+
+<p style="margin-top:24px;color:var(--text2);font-size:13px;text-align:center">&#128218; End of JWT Complete Study Notes &mdash; 40+ pages of content across 4 sections, interactive decoder, and knowledge check.</p>
+
+</div>
+
+<script>
+// Build table of contents
+(function buildTOC() {
+  const toc = document.getElementById('toc');
+  const sections = document.querySelectorAll('.section h1, .main h2:not(.section h2)');
+  const seen = new Set();
+  sections.forEach(h => {
+    if (seen.has(h.textContent)) return;
+    seen.add(h.textContent);
+    const id = h.textContent.replace(/[^a-zA-Z0-9]/g,'-').toLowerCase();
+    h.id = id;
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = '#' + id;
+    a.textContent = h.textContent;
+    if (h.tagName === 'H1') a.className = 'toc-h2';
+    else a.className = 'toc-h3';
+    li.appendChild(a);
+    toc.appendChild(li);
+  });
+})();
+
+// Progress bar
+window.addEventListener('scroll', () => {
+  const docEl = document.documentElement;
+  const scrollTop = docEl.scrollTop || document.body.scrollTop;
+  const scrollHeight = docEl.scrollHeight - docEl.clientHeight;
+  const pct = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+  document.getElementById('progressBar').style.width = pct + '%';
+});
+
+// Theme toggle
+function toggleTheme() {
+  const html = document.documentElement;
+  const btn = document.getElementById('themeBtn');
+  if (html.getAttribute('data-theme') === 'dark') {
+    html.removeAttribute('data-theme');
+    btn.innerHTML = '&#9790;';
+    localStorage.setItem('jwt-theme', 'light');
+  } else {
+    html.setAttribute('data-theme', 'dark');
+    btn.innerHTML = '&#9728;&#65039;';
+    localStorage.setItem('jwt-theme', 'dark');
+  }
+}
+if (localStorage.getItem('jwt-theme') === 'dark') {
+  document.documentElement.setAttribute('data-theme', 'dark');
+  document.getElementById('themeBtn').innerHTML = '&#9728;&#65039;';
+}
+
+// JWT Decoder
+function decodeJWT() {
+  const input = document.getElementById('jwtInput').value.trim();
+  const result = document.getElementById('jwtResult');
+  const parts = input.split('.');
+  if (parts.length !== 3) {
+    document.getElementById('jwtHeader').textContent = 'Invalid JWT format (expected 3 dot-separated parts)';
+    document.getElementById('jwtPayload').textContent = '';
+    document.getElementById('jwtSig').textContent = '';
+    document.getElementById('jwtValid').textContent = '';
+    result.style.display = 'block';
+    return;
+  }
+  try {
+    const header = JSON.parse(atob(parts[0].replace(/-/g,'+').replace(/_/g,'/')));
+    document.getElementById('jwtHeader').textContent = JSON.stringify(header, null, 2);
+  } catch {
+    document.getElementById('jwtHeader').textContent = 'Could not decode header (invalid Base64)';
+  }
+  try {
+    const payload = JSON.parse(atob(parts[1].replace(/-/g,'+').replace(/_/g,'/')));
+    document.getElementById('jwtPayload').textContent = JSON.stringify(payload, null, 2);
+    const now = Math.floor(Date.now()/1000);
+    if (payload.exp && payload.exp < now) {
+      document.getElementById('jwtValid').textContent = '&#10060; Token is EXPIRED (exp: ' + payload.exp + ', now: ' + now + ')';
+      document.getElementById('jwtValid').style.color = 'var(--sec-border)';
+    } else if (payload.exp) {
+      const remaining = payload.exp - now;
+      document.getElementById('jwtValid').textContent = '&#9989; Token is valid (expires in ' + Math.floor(remaining/60) + ' min ' + (remaining%60) + ' sec)';
+      document.getElementById('jwtValid').style.color = 'var(--analogy-border)';
+    } else {
+      document.getElementById('jwtValid').textContent = '&#9888; No exp claim found';
+      document.getElementById('jwtValid').style.color = 'var(--warn-border)';
+    }
+  } catch {
+    document.getElementById('jwtPayload').textContent = 'Could not decode payload (invalid Base64)';
+    document.getElementById('jwtValid').textContent = '';
+  }
+  document.getElementById('jwtSig').textContent = parts[2];
+  result.style.display = 'block';
+}
+document.addEventListener('DOMContentLoaded', decodeJWT);
+
+// Quiz
+function checkQuiz(num, correct) {
+  const radios = document.querySelectorAll(`input[name="q${num}"]`);
+  let selected = null;
+  radios.forEach(r => { if (r.checked) selected = r.value; });
+  const ans = document.getElementById(`ans${num}`);
+  if (!selected) {
+    ans.style.display = 'block';
+    ans.innerHTML = '<strong>&#10060; Please select an answer first.</strong>';
+    return;
+  }
+  ans.style.display = 'block';
+  if (selected === correct) {
+    ans.innerHTML = ans.dataset.correctAnswer || ans.innerHTML;
+  } else {
+    ans.innerHTML = '<strong>&#10060; Incorrect. The correct answer was: ' + correct.toUpperCase() + '</strong>';
+  }
+}
+
+// Copy buttons for code blocks
+document.querySelectorAll('pre').forEach(pre => {
+  const btn = document.createElement('button');
+  btn.className = 'copy-btn';
+  btn.textContent = 'Copy';
+  btn.onclick = () => {
+    const code = pre.querySelector('code');
+    const text = code ? code.textContent : pre.textContent;
+    navigator.clipboard.writeText(text.trim()).then(() => {
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
+    });
+  };
+  pre.appendChild(btn);
+});
+
+// Search
+function searchNotes(q) {
+  const items = document.querySelectorAll('.toc li a');
+  const search = q.toLowerCase().trim();
+  items.forEach(a => {
+    const li = a.parentElement;
+    if (!search) {
+      li.style.display = '';
+      return;
+    }
+    li.style.display = a.textContent.toLowerCase().includes(search) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>
